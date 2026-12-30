@@ -417,3 +417,11 @@ document.querySelectorAll('.card').forEach(card => {
     });
   }
 });
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then((reg) => console.log('Service Worker terdaftar!', reg))
+      .catch((err) => console.log('Service Worker gagal:', err));
+  });
+}
